@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Project-local Maven settings.
+
+  The starter project pins recent Spring Boot, JUnit, and Cucumber versions.
+  A machine-wide mirror that does not proxy Maven Central will not contain
+  them, so this file intentionally avoids inheriting such mirrors.
+  Remove backend/.mvn/maven.config if your environment requires a private
+  mirror that already contains these artifacts.
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings-1.0.0.xsd">
+</settings>

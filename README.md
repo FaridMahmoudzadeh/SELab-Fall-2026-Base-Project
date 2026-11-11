@@ -68,6 +68,19 @@ scripts/stop.sh
 
 ## Configuration
 
+### Maven settings
+
+`backend/.mvn/maven.config` points Maven at `backend/.mvn/settings.xml`. That
+project-local settings file deliberately does not inherit machine-wide mirrors,
+because some internal mirrors do not proxy recent Spring Boot, JUnit, and
+Cucumber artifacts. Both the Maven Wrapper and IntelliJ's bundled Maven honor
+it (IntelliJ reloads the project after the file is present).
+
+If your organization requires a private mirror, delete
+`backend/.mvn/maven.config` and configure `backend/.mvn/settings.xml` (or the
+IDE) to use that mirror. The mirror must proxy Maven Central. After changing
+settings, run `mvn -U clean` once to refresh cached resolution failures.
+
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `SERVER_PORT` | `8080` | HTTP port |
