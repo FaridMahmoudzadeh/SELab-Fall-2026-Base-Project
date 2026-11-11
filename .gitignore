@@ -1,0 +1,32 @@
+# Maven
+target/
+dependency-reduced-pom.xml
+build.log
+
+# Runtime artifacts
+.run/
+*.log
+
+# Embedded database files (if a file-based URL is used later)
+*.mv.db
+*.trace.db
+*.lock.db
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.factorypath
+.vscode/
+nbproject/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment overrides
+.env
