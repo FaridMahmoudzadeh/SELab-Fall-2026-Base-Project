@@ -66,7 +66,8 @@ public class SubmissionService {
         }
         if (hasUrl) {
             String trimmedUrl = url.trim();
-            if (!(trimmedUrl.startsWith("http://") || trimmedUrl.startsWith("https://"))) {
+            String schemeLowerCase = trimmedUrl.toLowerCase(java.util.Locale.ROOT);
+            if (!(schemeLowerCase.startsWith("http://") || schemeLowerCase.startsWith("https://"))) {
                 throw new BadRequestException("نشانی اینترنتی باید با http یا https شروع شود");
             }
             if (trimmedUrl.length() > 2000) {
