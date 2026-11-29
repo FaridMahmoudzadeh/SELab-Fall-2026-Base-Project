@@ -46,6 +46,9 @@ public class Submission {
 
     private Instant reviewedAt;
 
+    @Column(nullable = false)
+    private int revisionCount;
+
     protected Submission() {
     }
 
@@ -55,12 +58,18 @@ public class Submission {
         this.content = content;
         this.url = url;
         this.submittedAt = Instant.now();
+        this.revisionCount = 0;
     }
 
     public void updateAnswer(String content, String url) {
         this.content = content;
         this.url = url;
         this.submittedAt = Instant.now();
+        this.revisionCount++;
+    }
+
+    public int getRevisionCount() {
+        return revisionCount;
     }
 
     public void review(Integer grade, String feedback, Instant reviewedAt) {

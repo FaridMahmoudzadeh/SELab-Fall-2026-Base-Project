@@ -20,9 +20,25 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.regex.Pattern;
 
 @Service
 public class SubmissionService {
+
+    /** Minimum trimmed length of a text answer (Option B: submission constraints). */
+    static final int MIN_CONTENT_LENGTH = 5;
+
+    /** Maximum number of times an ungraded answer may be edited (Option B: submission constraints). */
+    static final int MAX_REVISIONS = 3;
+
+    /**
+     * URL must use http(s) (checked separately below) and have a "real" domain:
+     * one or more dot-separated labels followed by a letters-only TLD of at
+     * least 2 characters. This rejects bare IP addresses and host-only
+     * addresses such as "https://localhost/...".
+     */
+    private static final Pattern ALLOWED_DOMAIN_PATTERN = Pattern.compile(
+            "^https?://([a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,}(/.*)?$", Pattern.CASE_INSENSITIVE);
 
     private final SubmissionRepository submissions;
     private final EnrollmentRepository enrollments;
@@ -64,6 +80,9 @@ public class SubmissionService {
         if (hasContent && content.trim().length() > 5000) {
             throw new BadRequestException("متن پاسخ بیش از حد مجاز است");
         }
+        if (hasContent && content.trim().length() < MIN_CONTENT_LENGTH) {
+            throw new BadRequestException("متن پاسخ باید حداقل " + MIN_CONTENT_LENGTH + " نویسه باشد");
+        }
         if (hasUrl) {
             String trimmedUrl = url.trim();
             String schemeLowerCase = trimmedUrl.toLowerCase(java.util.Locale.ROOT);
@@ -72,6 +91,9 @@ public class SubmissionService {
             }
             if (trimmedUrl.length() > 2000) {
                 throw new BadRequestException("نشانی اینترنتی بیش از حد مجاز است");
+            }
+            if (!ALLOWED_DOMAIN_PATTERN.matcher(trimmedUrl).matches()) {
+                throw new BadRequestException("نشانی اینترنتی نامعتبر است یا دامنه آن مجاز نیست");
             }
         }
         if (assignment.getDueAt() != null && Instant.now().isAfter(assignment.getDueAt())) {
@@ -82,6 +104,9 @@ public class SubmissionService {
         if (submission != null) {
             if (submission.getGrade() != null) {
                 throw new ConflictException("پاسخ نمره‌دار قابل ویرایش نیست");
+            }
+            if (submission.getRevisionCount() >= MAX_REVISIONS) {
+                throw new ConflictException("تعداد دفعات ویرایش این پاسخ بیش از حد مجاز است");
             }
             submission.updateAnswer(hasContent ? content.trim() : null, hasUrl ? url.trim() : null);
             return toDto(submission);

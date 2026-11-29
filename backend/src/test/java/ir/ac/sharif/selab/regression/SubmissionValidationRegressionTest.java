@@ -121,7 +121,7 @@ class SubmissionValidationRegressionTest extends RegressionSupport {
         AppUser student = newUser(Role.STUDENT);
         Assignment assignment = publishedAssignmentWithEnrolledStudent(student);
         SubmissionDto created = submissionService.submit(
-                assignment.getId(), student.getId(), "پاسخ", null);
+                assignment.getId(), student.getId(), "پاسخ اول", null);
         submissionService.grade(created.id(),
                 assignment.getCourse().getInstructor().getId(),
                 new GradeRequest(17, "خوب"));
