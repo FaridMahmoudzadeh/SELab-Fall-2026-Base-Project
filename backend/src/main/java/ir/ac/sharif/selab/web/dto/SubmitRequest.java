@@ -1,8 +1,13 @@
 package ir.ac.sharif.selab.web.dto;
 
-import jakarta.validation.constraints.Size;
-
-public record SubmitRequest(
-        @Size(max = 5000) String content,
-        @Size(max = 2000) String url) {
+/**
+ * content/url intentionally carry no @Size constraint here: the length
+ * limits are a business rule applied to the TRIMMED value
+ * (content.trim().length() / url.trim().length()), enforced once, with a
+ * clear Persian error message, inside SubmissionService#submit. Duplicating
+ * the limit here with @Size validated the raw, untrimmed string, which
+ * wrongly rejected business-valid input that merely had leading/trailing
+ * whitespace. See bugs.SubmitRequestLengthMismatchBugTest.
+ */
+public record SubmitRequest(String content, String url) {
 }
